@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Repos de GitHub para videos cortos con código e IA</title>
+<style>
+  :root {
+    --bg: #f4f3ed;
+    --card: #ffffff;
+    --ink: #171c1a;
+    --muted: #4b5550;
+    --verde: #194e3a;
+    --verde-suave: #e7f0e6;
+    --borde: #d8ddd4;
+    --ambar: #7c4a03;
+    --ambar-bg: #fbf2de;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.5;
+  }
+  * { box-sizing: border-box; }
+  body { max-width: 1060px; margin: 0 auto; padding: clamp(1rem, 3.5vw, 2.4rem); }
+  header { border-bottom: 1px solid var(--borde); padding-bottom: 1.25rem; }
+  .eyebrow { color: var(--verde); font-weight: 700; font-size: .95rem; margin: 0 0 .35rem; }
+  h1, h2, h3 { line-height: 1.18; text-wrap: balance; margin-top: 0; }
+  h1 { font-size: clamp(1.85rem, 5vw, 2.9rem); letter-spacing: -.04em; margin-bottom: .45rem; }
+  h2 { font-size: clamp(1.28rem, 3vw, 1.7rem); letter-spacing: -.02em; margin-bottom: .7rem; }
+  .meta-line { color: var(--muted); font-size: .88rem; margin: 0; }
+  nav { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .95rem; }
+  nav a {
+    display: inline-flex; align-items: center; min-height: 38px;
+    border: 1px solid var(--borde); border-radius: 999px; padding: .28rem .8rem;
+    text-decoration: none; background: var(--card); color: var(--verde);
+    font-weight: 600; font-size: .86rem;
+  }
+  nav a:hover { background: var(--verde-suave); }
+  a { color: var(--verde); text-underline-offset: .18em; }
+  a:focus-visible, video:focus-visible { outline: 3px solid #8d4607; outline-offset: 3px; }
+  section { margin-top: 2rem; scroll-margin-top: 1rem; }
+
+  .box {
+    background: var(--card); border: 1px solid var(--borde);
+    border-radius: 1rem; padding: 1.1rem 1.25rem;
+  }
+  .box.destacado { border-left: 5px solid var(--verde); background: #fcfcf9; }
+  .box p:last-child { margin-bottom: 0; }
+
+  table {
+    width: 100%; border-collapse: collapse; background: var(--card);
+    border: 1px solid var(--borde); border-radius: .85rem; overflow: hidden;
+    font-size: .9rem;
+  }
+  th, td { padding: .65rem .8rem; text-align: left; border-bottom: 1px solid var(--borde); vertical-align: top; }
+  th { background: var(--verde-suave); color: var(--ink); font-weight: 700; }
+  tr:last-child td { border-bottom: 0; }
+
+  .ranking-grid { display: grid; gap: .85rem; }
+  .repo-card {
+    background: var(--card); border: 1px solid var(--borde);
+    border-radius: 1rem; padding: 1rem 1.15rem;
+  }
+  .repo-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: .5rem; margin-bottom: .55rem;
+  }
+  .repo-title { display: flex; align-items: center; gap: .55rem; margin: 0; font-size: 1.1rem; }
+  .rank-num {
+    display: inline-grid; place-items: center; width: 2rem; height: 2rem;
+    border-radius: .5rem; background: var(--verde); color: #fff;
+    font-weight: 700; font-variant-numeric: tabular-nums; flex-shrink: 0;
+  }
+  .badges { display: flex; flex-wrap: wrap; gap: .35rem; font-size: .78rem; }
+  .badge {
+    display: inline-flex; align-items: center;
+    padding: .18rem .55rem; border-radius: 999px;
+    background: var(--verde-suave); color: var(--verde); font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+  .badge.warn { background: var(--ambar-bg); color: var(--ambar); }
+  .badge.neutral { background: #ecefe9; color: var(--ink); }
+
+  .repo-dl {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .65rem; margin: 0;
+  }
+  .repo-dl div { background: #f8f8f4; border-radius: .6rem; padding: .55rem .75rem; }
+  .repo-dl dt { font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); margin-bottom: .15rem; }
+  .repo-dl dd { margin: 0; font-size: .9rem; }
+
+  .video-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
+  .video-card {
+    background: var(--card); border: 1px solid var(--borde); border-radius: 1rem;
+    padding: .95rem; display: flex; flex-direction: column; gap: .5rem;
+  }
+  .video-card h3 { font-size: 1rem; margin: 0; }
+  .video-card .sub { color: var(--muted); font-size: .82rem; margin: 0; }
+  .video-card video {
+    width: 100%; height: 280px; background: #121715;
+    border-radius: .55rem; object-fit: contain;
+  }
+  .video-card p { margin: 0; font-size: .88rem; }
+
+  .rec-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+  .rec-steps .box h3 { font-size: 1.02rem; color: var(--verde); margin-bottom: .35rem; }
+
+  footer {
+    margin-top: 2rem; padding: 1.15rem 1.35rem;
+    border-radius: 1rem; background: var(--verde); color: #f6faf7;
+  }
+  footer strong { display: block; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; opacity: .85; margin-bottom: .25rem; }
+  footer p { margin: 0; font-size: 1.02rem; }
+
+  @media (max-width: 820px) {
+    .repo-dl, .video-grid, .rec-steps { grid-template-columns: 1fr; }
+    .video-card video { height: 240px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">Pregunta previa · ¿Buscas explicar procesos con diagramas animados en código o armar shorts rápidos con metraje de stock?</p>
+  <h1>Repos de GitHub para shorts con código e IA</h1>
+  <p class="meta-line">Para Enzo · Verificado con <code>gh api</code> el 29 dic 2026 · Lectura: ~4 min</p>
+  <nav aria-label="Secciones">
+    <a href="#resumen">Resumen (30 s)</a>
+    <a href="#ranking">Top 7 repos</a>
+    <a href="#descartados">Descartados</a>
+    <a href="#videos">Videos de ejemplo</a>
+    <a href="#empezar">Qué probar primero</a>
+  </nav>
+</header>
+
+<main>
+  <section id="resumen">
+    <h2>Resumen de 30 segundos</h2>
+    <div class="box destacado">
+      <p>Para shorts verticales (9:16, de 15 a 60 s) que <strong>expliquen procesos y flujos</strong>, hoy rinden mucho mejor los <strong>motores de código guiados por agentes IA</strong> (<strong>HyperFrames</strong> y <strong>explainer-video</strong>) que los generadores clásicos con clips de stock.</p>
+      <p><strong>MoneyPrinterTurbo</strong> produce rápido en Windows, pero pega metraje de Pexels: sirve para narración general, no para diagramas paso a paso. En cambio, <strong>HyperFrames</strong>, <strong>explainer-video</strong> y <strong>OpenMontage</strong> generan motion graphics precisos en local con <strong>$0 en claves de pago</strong>.</p>
+    </div>
+  </section>
+
+  <section id="ranking">
+    <h2>Ranking: los 7 mejores repos públicos</h2>
+    <div class="ranking-grid">
+      <article class="repo-card">
+        <div class="repo-head">
+          <h3 class="repo-title"><span class="rank-num">1</span><a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">heygen-com/hyperframes</a></h3>
+          <div class="badges">
+            <span class="badge">★ 116,168</span>
+            <span class="badge neutral">29 dic 2026</span>
+            <span class="badge neutral">Apache-2.0</span>
+            <span class="badge">Windows: Muy fácil</span>
+          </div>
+        </div>
+        <dl class="repo-dl">
+          <div><dt>Video que sale</dt><dd>Motion graphics 9:16 o 16:9 en HTML, CSS, SVG y GSAP: tarjetas de flujo, gráficos, tipografía cinética y subtítulos editables cuadro por cuadro.</dd></div>
+          <div><dt>Claves de pago</dt><dd><strong>Ninguna</strong> en local. Opcional: plan gratis o Pro ($25/mes) de HeyGen solo para modelos de video o voz en la nube.</dd></div>
+          <div><dt>En Windows</dt><dd>App de escritorio (HyperFrames Studio) o CLI con Node ≥ 22.19 + FFmpeg. Ya tienes sus skills instalados en tu entorno.</dd></div>
+        </dl>
+      </article>
+
+      <article class="repo-card">
+        <div class="repo-head">
+          <h3 class="repo-title"><span class="rank-num">2</span><a href="https://github.com/doorlessai/explainer-video" target="_blank" rel="noopener">doorlessai/explainer-video</a></h3>
+          <div class="badges">
+            <span class="badge">★ 7,678</span>
+            <span class="badge neutral">29 dic 2026</span>
+            <span class="badge neutral">MIT</span>
+            <span class="badge">Windows: Fácil</span>
+          </div>
+        </div>
+        <dl class="repo-dl">
+          <div><dt>Video que sale</dt><dd>Explainers 3D y vectoriales en <strong>9:16 nativo</strong> con 133 estilos virales (Kurzgesagt, Vox, 3Blue1Brown, TED-Ed), voz y chequeo de textos.</dd></div>
+          <div><dt>Claves de pago</dt><dd><strong>$0 en APIs de media.</strong> Renderiza en Chromium local (Three.js/Canvas) + FFmpeg + <code>edge-tts</code> gratis vía tu agente de código.</dd></div>
+          <div><dt>En Windows</dt><dd>Solo Node.js + FFmpeg, sin GPU dedicada. Trae plugin directo para Antigravity (<code>agy plugin install .</code>), Claude Code y Codex.</dd></div>
+        </dl>
+      </article>
+
+      <article class="repo-card">
+        <div class="repo-head">
+          <h3 class="repo-title"><span class="rank-num">3</span><a href="https://github.com/OpenMontageInc/OpenMontage" target="_blank" rel="noopener">OpenMontageInc/OpenMontage</a></h3>
+          <div class="badges">
+            <span class="badge">★ 91,845</span>
+            <span class="badge neutral">24 dic 2026</span>
+            <span class="badge warn">AGPL-3.0</span>
+            <span class="badge warn">Windows: Media</span>
+          </div>
+        </div>
+        <dl class="repo-dl">
+          <div><dt>Video que sale</dt><dd>Pipeline completo: investiga, guiona, narra, compone en <strong>Remotion o HyperFrames</strong> (explainers, shorts animados, 9:16) y quema subtítulos.</dd></div>
+          <div><dt>Claves de pago</dt><dd><strong>Opcionales.</strong> Funciona gratis con Piper TTS + Remotion/HyperFrames + archivo abierto; agrega FAL, ElevenLabs o Kling solo para clips premium.</dd></div>
+          <div><dt>En Windows</dt><dd>Documenta comandos de PowerShell, pero exige Python 3.10+, Node 22+, FFmpeg y Piper TTS: más dependencias que HyperFrames solo.</dd></div>
+        </dl>
+      </article>
+
+      <article class="repo-card">
+        <div class="repo-head">
+          <h3 class="repo-title"><span class="rank-num">4</span><a href="https://github.com/remotion-dev/remotion" target="_blank" rel="noopener">remotion-dev/remotion</a></h3>
+          <div class="badges">
+            <span class="badge">★ 82,274</span>
+            <span class="badge neutral">29 dic 2026</span>
+            <span class="badge warn">Remotion (gratis ≤ 3 pers.)</span>
+            <span class="badge">Windows: Fácil</span>
+          </div>
+        </div>
+        <dl class="repo-dl">
+          <div><dt>Video que sale</dt><dd>Video programático en React/TypeScript (video #16 de tu galería). Con <a href="https://github.com/remotion-dev/skills" target="_blank" rel="noopener">remotion-dev/skills</a> (10.5k ★) y <code>template-tiktok</code> crea shorts muy precisos.</dd></div>
+          <div><dt>Claves de pago</dt><dd><strong>Ninguna</strong> para render local. Gratis para uso individual y empresas de hasta 3 personas; claves solo si sumas TTS/LLM por API.</dd></div>
+          <div><dt>En Windows</dt><dd>Muy estable con Node.js + FFmpeg y vista previa en el navegador. Curva un poco mayor que HyperFrames por usar React.</dd></div>
+        </dl>
+      </article>
+
+      <article class="repo-card">
+        <div class="repo-head">
+          <h3 class="repo-title"><span class="rank-num">5</span><a href="https://github.com/harry0703/MoneyPrinterTurbo" target="_blank" rel="noopener">harry0703/MoneyPrinterTurbo</a></h3>
+          <div class="badges">
+            <span class="badge">★ 151,298</span>
+            <span class="badge neutral">29 dic 2026</span>
+            <span class="badge neutral">MIT</span>
+            <span class="badge">Windows: Muy fácil</span>
+          </div>
+        </div>
+        <dl class="repo-dl">
+          <div><dt>Video que sale</dt><dd>Shorts 9:16 automáticos con guion, voz en español, música, subtítulos y clips de stock. Veloz en volumen, pero flojo para diagramas.</dd></div>
+          <div><dt>Claves de pago</dt><dd><strong>Parciales:</strong> Edge TTS y Pexels/Pixabay son gratis, pero exige clave de un LLM (Gemini, DeepSeek, OpenAI…) para redactar el guion.</dd></div>
+          <div><dt>En Windows</dt><dd>Tiene app de escritorio para Windows 10+ y paquete <code>pip</code>; corre sin GPU (mínimo 4 GB de RAM).</dd></div>
+        </dl>
+      </article>
+
+      <article class="repo-card">
+        <div class="repo-head">
+          <h3 class="repo-title"><span class="rank-num">6</span><a href="https://github.com/ManimCommunity/manim" target="_blank" rel="noopener">ManimCommunity/manim</a></h3>
+          <div class="badges">
+            <span class="badge">★ 45,165</span>
+            <span class="badge neutral">29 dic 2026</span>
+            <span class="badge neutral">MIT</span>
+            <span class="badge warn">Windows: Media</span>
+          </div>
+        </div>
+        <dl class="repo-dl">
+          <div><dt>Video que sale</dt><dd>Animaciones vectoriales limpias en Python al estilo 3Blue1Brown y Reducible (videos #13 y #14 de tu galería). Ideal para algoritmos y lógica.</dd></div>
+          <div><dt>Claves de pago</dt><dd><strong>Ninguna.</strong> 100% local y abierto; guion, voz y subtítulos van aparte o guiados por tu agente IA.</dd></div>
+          <div><dt>En Windows</dt><dd>Corre con Python/<code>uv</code> + FFmpeg, pero MiKTeX (para fórmulas) añade peso y no trae editor visual ni flujo de audio integrado.</dd></div>
+        </dl>
+      </article>
+
+      <article class="repo-card">
+        <div class="repo-head">
+          <h3 class="repo-title"><span class="rank-num">7</span><a href="https://github.com/motion-canvas/motion-canvas" target="_blank" rel="noopener">motion-canvas/motion-canvas</a></h3>
+          <div class="badges">
+            <span class="badge">★ 21,808</span>
+            <span class="badge warn">2 jul 2026</span>
+            <span class="badge neutral">MIT</span>
+            <span class="badge">Windows: Fácil</span>
+          </div>
+        </div>
+        <dl class="repo-dl">
+          <div><dt>Video que sale</dt><dd>Diagramas técnicos, flujos y código animado sincronizados al milisegundo con voz (video #15 de tu galería), con editor visual en el navegador.</dd></div>
+          <div><dt>Claves de pago</dt><dd><strong>Ninguna.</strong> 100% local sobre TypeScript y Canvas.</dd></div>
+          <div><dt>En Windows</dt><dd>Fácil con Node.js + FFmpeg, pero exige programar cada escena y su actividad de commits bajó desde julio de 2026.</dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <section id="descartados">
+    <h2>Conocidos que quedaron fuera</h2>
+    <table aria-label="Repos conocidos descartados">
+      <thead>
+        <tr>
+          <th>Repositorio</th>
+          <th>Estado verificado</th>
+          <th>Motivo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="https://github.com/gyoridavid/short-video-maker" target="_blank" rel="noopener">gyoridavid/short-video-maker</a></td>
+          <td>1,556 ★ · MIT · <strong>Archivado</strong> (1 dic 2026)</td>
+          <td>Proyecto archivado y solo genera voz en inglés (Kokoro).</td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/RayVentura/ShortGPT" target="_blank" rel="noopener">RayVentura/ShortGPT</a></td>
+          <td>8,306 ★ · MIT · 10 feb 2025</td>
+          <td>Sin commits hace casi dos años en <code>stable</code>; pide OpenAI + Docker/Colab.</td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/Vincentwei1021/anything2explainer" target="_blank" rel="noopener">Vincentwei1021/anything2explainer</a></td>
+          <td>4,366 ★ · PolyForm <strong>No Comercial</strong> · 23 dic 2026</td>
+          <td>Enfocado en 16:9 de 2–8 min y sin render verificado en Windows.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="videos">
+    <h2>Videos de ejemplo reales (máx. 1 minuto)</h2>
+    <div class="video-grid">
+      <article class="video-card">
+        <h3>1. HyperFrames · Explainer 2D</h3>
+        <p class="sub">1:00 · 1920×1080 · HTML/CSS/GSAP (configurable a 9:16)</p>
+        <video controls preload="metadata" src="./videos/01-hyperframes-explainer.mp4"></video>
+        <p>Animación vectorial y transiciones generadas en código, sin clips de stock.</p>
+      </article>
+
+      <article class="video-card">
+        <h3>2. OpenMontage · Document Explainer</h3>
+        <p class="sub">1:00 (recorte) · 1280×720 · Pipeline multi-agente</p>
+        <video controls preload="metadata" src="./videos/02-openmontage-document-explainer.mp4"></video>
+        <p>Canalización completa que investiga, narra y compone gráficos sobre Remotion/HyperFrames.</p>
+      </article>
+
+      <article class="video-card">
+        <h3>3. MoneyPrinterTurbo · Short 9:16</h3>
+        <p class="sub">0:23 · 1080×1920 · Stock + voz + subtítulos</p>
+        <video controls preload="metadata" src="./videos/03-moneyprinterturbo-vertical-coffee.mp4"></video>
+        <p>Contraste clave: sale rápido en vertical, pero usa metraje genérico de stock en vez de diagramas.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="empezar">
+    <h2>Qué te recomiendo probar primero</h2>
+    <div class="rec-steps">
+      <div class="box destacado">
+        <h3>1.ª opción: HyperFrames</h3>
+        <p>Empieza por <strong>heygen-com/hyperframes</strong>. Ya tienes FFmpeg y sus skills en tu laptop, corre nativo en Windows con $0 en claves, es Apache-2.0 y te deja pedir un <strong>short 9:16 de 30–45 s</strong> de un proceso y editar una sola frase o caja sin rehacer el video.</p>
+      </div>
+      <div class="box">
+        <h3>2.ª opción: doorlessai/explainer-video</h3>
+        <p>Si prefieres elegir directo un estilo viral listo (Kurzgesagt, Vox o 3Blue1Brown en 9:16) con voz <code>edge-tts</code> incluida y $0 en APIs, prueba <strong>explainer-video</strong>. Deja <strong>MoneyPrinterTurbo</strong> solo para volumen rápido con stock.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>Pregunta de comprobación</strong>
+  <p>Al ver los 3 videos, ¿con cuál quieres probar primero un short vertical de 30 s explicando un proceso tuyo: <strong>HyperFrames</strong> o <strong>doorlessai/explainer-video</strong>?</p>
+</footer>
+
+<script>
+document.addEventListener('play', ({ target }) => {
+  if (target instanceof HTMLVideoElement) {
+    for (const player of document.querySelectorAll('video')) {
+      if (player !== target) player.pause();
+    }
+  }
+}, true);
+</script>
+</body>
+</html>

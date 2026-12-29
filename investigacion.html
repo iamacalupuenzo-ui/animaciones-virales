@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cómo se hacen los videos animados virales en 2026</title>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --ink: #18181b;
+      --muted: #52525b;
+      --border: #e4e4e7;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --warm: #b45309;
+      --warm-soft: #fffbeb;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 2rem 1.25rem 4rem;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.62;
+      font-size: 16px;
+    }
+
+    main { max-width: 780px; margin: 0 auto; }
+
+    header {
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .pill {
+      display: inline-block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.16rem 0.65rem;
+      font-weight: 500;
+    }
+
+    .pill-accent {
+      background: var(--accent-soft);
+      border-color: #99f6e4;
+      color: var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 3.2vw, 2.15rem);
+      line-height: 1.2;
+      margin: 0 0 0.45rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle { margin: 0; color: var(--muted); font-size: 1rem; }
+
+    h2 {
+      font-size: 1.24rem;
+      margin: 1.85rem 0 0.65rem;
+      letter-spacing: -0.01em;
+    }
+
+    h3 { font-size: 0.98rem; margin: 0 0 0.35rem; }
+    p { margin: 0 0 0.85rem; }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    a:hover { color: #115e59; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.05rem 1.2rem;
+      margin: 1.15rem 0;
+    }
+
+    .card-warm { background: var(--warm-soft); border-color: #fde68a; }
+    .card-accent { background: var(--accent-soft); border-color: #99f6e4; }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .card-warm .eyebrow { color: var(--warm); }
+    .card-accent .eyebrow { color: var(--accent); }
+
+    ul { margin: 0.35rem 0 0.85rem; padding-left: 1.25rem; }
+    li { margin-bottom: 0.35rem; }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0.95rem 0 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.91rem; }
+
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.65rem 0.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: #f4f4f5;
+      font-weight: 650;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.7rem;
+      margin: 0.85rem 0 1.25rem;
+    }
+
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.8rem 0.9rem;
+      font-size: 0.9rem;
+    }
+
+    .step strong { display: block; margin-bottom: 0.2rem; color: var(--accent); }
+
+    .examples-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 0.8rem;
+      margin: 0.85rem 0 1.3rem;
+    }
+
+    .example-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    .example-box ul { margin: 0.3rem 0 0; padding-left: 1.1rem; }
+    .example-box li { margin-bottom: 0.28rem; }
+
+    details {
+      margin-top: 0.65rem;
+      border-top: 1px solid #fde68a;
+      padding-top: 0.55rem;
+    }
+
+    summary { cursor: pointer; font-weight: 600; color: var(--warm); }
+
+    .sources {
+      margin-top: 1.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .sources p { margin: 0.45rem 0 0; line-height: 1.75; }
+
+    @media (max-width: 600px) {
+      body { padding: 1.2rem 0.9rem 3rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="meta">
+        <span class="pill pill-accent">Lectura: ~4.5 min</span>
+        <span class="pill">Fuentes 2026</span>
+        <span class="pill">Para Enzo</span>
+      </div>
+      <h1>Cómo se hacen los videos animados virales en 2026</h1>
+      <p class="subtitle">Procesos, lluvia, ríos, máquinas por dentro y flujos de apps: herramientas, costos y tu stack actual.</p>
+    </header>
+
+    <section class="card card-warm" aria-label="Pregunta previa">
+      <span class="eyebrow">Pregunta previa</span>
+      <p style="margin-bottom:0;">Cuando ves un Short de 45 segundos explicando cómo nace la lluvia o cómo opera un motor por dentro, ¿detrás hay un estudio de cine 3D, alguien solo con Blender o una mezcla de IA y código? Guarda tu respuesta y contrástala al final.</p>
+    </section>
+
+    <section class="card card-accent" aria-label="Resumen de 30 segundos">
+      <span class="eyebrow">Resumen de 30 segundos</span>
+      <ul style="margin-bottom:0;">
+        <li><strong>La fórmula 2026 es híbrida:</strong> <strong>Blender</strong> (3D preciso), <strong>After Effects / Jitter / Rive</strong> (2D y UI), <strong>Kling o Veo 3.1</strong> (clips IA; ojo: <strong>OpenAI cerró Sora en 2026</strong>) y <strong>código</strong> (HyperFrames, Remotion, Manim, Motion Canvas).</li>
+        <li><strong>Costo típico:</strong> <strong>$0 a $35/mes</strong> si produces tú mismo con software gratis más un plan base de IA y voz.</li>
+        <li><strong>Tu punto de partida:</strong> con <strong>Claude, Codex, HyperFrames y Nano Banana</strong> ya cubres flujos de apps, sistemas e infografías animadas a <strong>$0 extra</strong>. Solo te faltan <strong>Kling/Veo</strong> (física orgánica) y <strong>Blender</strong> (3D mecánico exacto).</li>
+      </ul>
+    </section>
+
+    <article>
+      <h2>1. Los cuatro estilos virales y sus herramientas</h2>
+      <p>Casi ningún canal viral anima todo desde cero: cada estilo elige la herramienta más rápida para hacer creíble su explicación.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Estilo</th>
+              <th>Herramientas clave</th>
+              <th>Mejor uso</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>3D realista</strong></td>
+              <td><strong>Blender</strong> (gratis, líder), Cinema 4D, Houdini / EmberGen (fluidos y humo).</td>
+              <td>Máquinas por dentro, anatomía, lluvia o ríos con cámara libre.</td>
+            </tr>
+            <tr>
+              <td><strong>Motion 2D y UI</strong></td>
+              <td><strong>After Effects</strong> (documental), <strong>Jitter</strong> (UI desde Figma), <strong>Rive</strong> (vectores interactivos).</td>
+              <td>Infografías, mapas, historias editoriales y demos de apps.</td>
+            </tr>
+            <tr>
+              <td><strong>Video IA</strong></td>
+              <td><strong>Kling AI</strong> (v3/v4), <strong>Google Veo 3.1</strong> (física y audio nativo), <strong>Runway Gen-4/4.5</strong>. <em>Sora fue descontinuado en 2026.</em></td>
+              <td>Escenas macro, naturaleza o clima sin modelar en 3D.</td>
+            </tr>
+            <tr>
+              <td><strong>Código</strong></td>
+              <td><strong>HyperFrames</strong> (HTML/CSS/GSAP), <strong>Remotion</strong> (React), <strong>Manim</strong> (Python), <strong>Motion Canvas</strong> (TS).</td>
+              <td>Flujos de software, datos, matemáticas y series hechas con agentes IA.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. El proceso paso a paso de un creador</h2>
+      <p>Los algoritmos en 2026 castigan las diapositivas genéricas con IA y premian un gancho visual en 3 segundos más cambios de plano cada 3–5 segundos:</p>
+
+      <div class="steps">
+        <div class="step"><strong>1. Guion visual</strong>Claude o ChatGPT divide 45–60 s en escenas concretas; cada frase dicta una acción en pantalla.</div>
+        <div class="step"><strong>2. Voz primero</strong>Micrófono o ElevenLabs para fijar el ritmo exacto antes de animar.</div>
+        <div class="step"><strong>3. Imágenes o clips</strong>Plantillas de Blender, escenas en código o keyframes IA pasados a Kling/Veo (<em>image-to-video</em>).</div>
+        <div class="step"><strong>4. Montaje y rótulos</strong>Cortes, flechas y subtítulos cinéticos en DaVinci Resolve, CapCut, After Effects o HyperFrames.</div>
+        <div class="step"><strong>5. Música y SFX</strong><em>Whooshes</em>, impactos suaves y música (Epidemic Sound o biblioteca gratis) para sostener retención.</div>
+      </div>
+
+      <h2>3. Costo, tiempo por video y ruta gratis</h2>
+      <p>Hoy la diferencia no está en licencias sino en horas de producción: tercerizar un Short 3D cuesta $500–$2,500; hacerlo tú con plantillas o IA toma horas.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Estilo</th>
+              <th>Tiempo y costo (2026)</th>
+              <th>Qué puedes hacer gratis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>3D explicativo</strong></td>
+              <td>1–7 días/Short. Blender: $0. Freelance: $500–$2,500.</td>
+              <td>Blender (GPL) + modelos BlenderKit + DaVinci Resolve Free.</td>
+            </tr>
+            <tr>
+              <td><strong>Motion 2D / UI</strong></td>
+              <td>4–12 h. After Effects ($22.99/mes), Jitter Pro ($15/mes), Rive Cadet ($9/mes).</td>
+              <td>Jitter Free (720p), Rive Free (con splash) o HyperFrames + SVG.</td>
+            </tr>
+            <tr>
+              <td><strong>Clips IA</strong></td>
+              <td>2–5 h. Kling (~$8.80/mes), Runway ($12–$15/mes), Veo (Gemini Pro ~$19.99/mes o API).</td>
+              <td>Créditos diarios en Kling Basic (con marca de agua, útil para pruebas).</td>
+            </tr>
+            <tr>
+              <td><strong>Código + audio</strong></td>
+              <td>1–4 h. ElevenLabs ($5–$22/mes); Epidemic Sound ($9.99/mes anual).</td>
+              <td>HyperFrames, Manim, Motion Canvas, Remotion (≤3 personas), TTS Kokoro y catálogo gratis.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>4. Qué puedes hacer hoy y qué te falta</h2>
+      <p>Con <strong>Claude, Codex, HyperFrames y Antigravity con Nano Banana</strong> ya tienes un estudio de animación por código e infografía 2.5D sin pagar nada extra.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tipo de video</th>
+              <th>Con tu stack actual</th>
+              <th>Qué te faltaría</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Apps, sistemas y datos</strong></td>
+              <td><strong>100 % listo.</strong> Claude/Codex generan escenas en HyperFrames con diagramas, mapas y subtítulos.</td>
+              <td>Opcional: ElevenLabs ($5–$6/mes) para voz documental más expresiva.</td>
+            </tr>
+            <tr>
+              <td><strong>Cortes ilustrados 2.5D</strong></td>
+              <td><strong>85 % listo.</strong> Nano Banana crea vistas en corte consistentes; HyperFrames anima zoom, paralaje y etiquetas.</td>
+              <td>Solo SFX extra si agotas el catálogo gratuito incluido.</td>
+            </tr>
+            <tr>
+              <td><strong>Lluvia, ríos y física real</strong></td>
+              <td><strong>Parcial.</strong> Nano Banana da fotogramas realistas, pero sin movimiento fluido orgánico.</td>
+              <td><strong>Kling (~$8.80/mes)</strong> o <strong>Veo 3.1</strong> para animar esos fotogramas y montarlos en HyperFrames.</td>
+            </tr>
+            <tr>
+              <td><strong>3D mecánico exacto</strong></td>
+              <td><strong>Limitado.</strong> Claude/Codex escriben scripts Python para Blender, pero falta el motor 3D.</td>
+              <td>Instalar <strong>Blender</strong> (gratis) + buena GPU/nube. Para UI interactiva en apps: <strong>Rive</strong>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>5. Canales de referencia por estilo</h2>
+      <div class="examples-grid">
+        <div class="example-box">
+          <h3>3D realista y explicativo</h3>
+          <ul>
+            <li><a href="https://www.youtube.com/@zackdfilms" target="_blank" rel="noopener">Zack D. Films</a> — Shorts virales en Blender.</li>
+            <li><a href="https://www.youtube.com/@JaredOwen" target="_blank" rel="noopener">Jared Owen</a> — Máquinas e inventos en 3D.</li>
+            <li><a href="https://www.youtube.com/@animagraffs" target="_blank" rel="noopener">Animagraffs</a> — Cortes transparentes con scripts en Blender.</li>
+            <li><a href="https://www.youtube.com/@BranchEducation" target="_blank" rel="noopener">Branch Education</a> — Chips e ingeniería microscópica.</li>
+          </ul>
+        </div>
+
+        <div class="example-box">
+          <h3>Motion graphics 2D y UI</h3>
+          <ul>
+            <li><a href="https://www.youtube.com/@kurzgesagt" target="_blank" rel="noopener">Kurzgesagt</a> — Vector 2D en After Effects.</li>
+            <li><a href="https://www.youtube.com/@vox" target="_blank" rel="noopener">Vox</a> — Mapas y tipografía cinética 2D.</li>
+            <li><a href="https://www.youtube.com/@ByteByteGo" target="_blank" rel="noopener">ByteByteGo</a> — Flujos de sistemas y software.</li>
+            <li><a href="https://www.youtube.com/@Jitter" target="_blank" rel="noopener">Jitter</a> y <a href="https://rive.app/community" target="_blank" rel="noopener">Rive Community</a> — UI y microinteracciones.</li>
+          </ul>
+        </div>
+
+        <div class="example-box">
+          <h3>Videos generados con IA</h3>
+          <ul>
+            <li><a href="https://www.youtube.com/@thedorbrothers" target="_blank" rel="noopener">The Dor Brothers</a> — Piezas virales hiperrealistas.</li>
+            <li><a href="https://www.youtube.com/@curiousrefuge" target="_blank" rel="noopener">Curious Refuge</a> — Tutoriales y narrativa con IA.</li>
+            <li><a href="https://www.youtube.com/@RunwayML" target="_blank" rel="noopener">Runway (AIFF)</a> — Cortos con Gen-4/4.5.</li>
+            <li><a href="https://deepmind.google/models/veo/" target="_blank" rel="noopener">Google DeepMind Veo</a> — Física natural y audio nativo.</li>
+          </ul>
+        </div>
+
+        <div class="example-box">
+          <h3>Animación por código</h3>
+          <ul>
+            <li><a href="https://www.youtube.com/@3blue1brown" target="_blank" rel="noopener">3Blue1Brown</a> — Creador de Manim (matemática).</li>
+            <li><a href="https://www.youtube.com/@Reducible" target="_blank" rel="noopener">Reducible</a> — Algoritmos animados en Manim.</li>
+            <li><a href="https://www.youtube.com/@aarthificial" target="_blank" rel="noopener">aarthificial</a> — Creador de Motion Canvas (TS).</li>
+            <li><a href="https://www.remotion.dev/showcase" target="_blank" rel="noopener">Remotion Showcase</a> y <a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">HyperFrames</a> — Video web.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <section class="card card-warm" aria-label="Pregunta de comprobación">
+      <span class="eyebrow">Pregunta de comprobación</span>
+      <p style="margin-bottom:0;">Si mañana quisieras hacer un Short sobre <em>cómo se forma la lluvia sobre Lima</em> gastando lo mínimo, ¿qué piezas de tu stack más una sola herramienta nueva combinarías?</p>
+      <details>
+        <summary>Ver respuesta sugerida</summary>
+        <p style="margin:0.5rem 0 0;">Guion en <strong>Claude</strong> → 4 fotogramas consistentes en <strong>Nano Banana</strong> → animación <em>image-to-video</em> en <strong>Kling (~$8.80/mes)</strong> o <strong>Veo</strong> → flechas, subtítulos y audio en <strong>HyperFrames</strong>. Menos de $2 en créditos por video.</p>
+      </details>
+    </section>
+
+    <footer class="sources">
+      <strong>Fuentes (2026):</strong>
+      <p>
+        <a href="https://www.blender.org/" target="_blank" rel="noopener">Blender</a> ·
+        <a href="https://www.adobe.com/products/aftereffects.html" target="_blank" rel="noopener">After Effects</a> ·
+        <a href="https://jitter.video/pricing/" target="_blank" rel="noopener">Jitter</a> ·
+        <a href="https://rive.app/pricing" target="_blank" rel="noopener">Rive</a> ·
+        <a href="https://deepmind.google/models/veo/" target="_blank" rel="noopener">Google Veo</a> ·
+        <a href="https://klingai.com/" target="_blank" rel="noopener">Kling AI</a> ·
+        <a href="https://runwayml.com/pricing" target="_blank" rel="noopener">Runway</a> ·
+        <a href="https://help.openai.com/" target="_blank" rel="noopener">OpenAI (cierre Sora 2026)</a> ·
+        <a href="https://www.remotion.dev/license" target="_blank" rel="noopener">Remotion</a> ·
+        <a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">HyperFrames</a> ·
+        <a href="https://www.manim.community/" target="_blank" rel="noopener">Manim</a> ·
+        <a href="https://motioncanvas.io/" target="_blank" rel="noopener">Motion Canvas</a> ·
+        <a href="https://elevenlabs.io/pricing" target="_blank" rel="noopener">ElevenLabs</a> ·
+        <a href="https://www.epidemicsound.com/pricing/" target="_blank" rel="noopener">Epidemic Sound</a> ·
+        <a href="https://www.blackmagicdesign.com/products/davinciresolve" target="_blank" rel="noopener">DaVinci Resolve</a> ·
+        <a href="https://animagraffs.com/" target="_blank" rel="noopener">Animagraffs</a>
+      </p>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Galería de animaciones</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#171c1a;background:#f4f3ed;line-height:1.5;--verde:#194e3a;--borde:#d8ddd4}
+*{box-sizing:border-box}
+body{max-width:1160px;margin:0 auto;padding:clamp(1rem,4vw,3rem)}
+header{border-bottom:1px solid var(--borde);padding-bottom:1.2rem}
+.pregunta{color:var(--verde);font-weight:700;margin:0 0 .4rem}
+h1,h2,h3{line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,6vw,3.6rem);letter-spacing:-.055em;margin:0 0 .5rem}
+.resumen{max-width:64ch;margin:.45rem 0}
+nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.15rem}
+nav a{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--borde);border-radius:2rem;padding:.4rem .85rem;text-decoration:none;background:#fff;font-weight:650;font-size:.9rem}
+a{color:var(--verde);text-underline-offset:.17em}
+a:focus-visible,video:focus-visible{outline:3px solid #8d4607;outline-offset:3px}
+nav a:hover,.numero:hover{background:#dcebdc}
+section{margin-top:2rem;scroll-margin-top:1rem}
+h2{font-size:clamp(1.45rem,4vw,2rem);margin:0 0 .85rem;letter-spacing:-.025em}
+.grilla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+article{background:#fff;border:1px solid var(--borde);border-radius:1rem;padding:1rem;min-width:0;scroll-margin-top:1rem;display:grid;grid-template-rows:auto auto 1fr auto auto}
+article:target{outline:2px solid var(--verde);outline-offset:3px}
+h3{display:flex;gap:.6rem;align-items:center;margin:0;font-size:1.1rem;overflow-wrap:anywhere}
+.numero{display:inline-grid;place-items:center;flex:0 0 2.75rem;min-height:2.75rem;border-radius:.65rem;background:#e7f0e6;text-decoration:none;font-variant-numeric:tabular-nums}
+.canal,.herramienta{margin:.45rem 0;color:#414a45;font-size:.92rem}
+video{display:block;width:100%;height:clamp(220px,34vw,330px);background:#141917;border-radius:.55rem;object-fit:contain}
+.herramienta b{color:#171c1a;margin-right:.25rem}
+.original{display:flex;align-items:center;gap:.35rem;min-height:44px;width:fit-content;font-weight:650}
+footer{border-top:1px solid var(--borde);margin-top:2rem;padding-top:1rem;color:#414a45}
+@media(max-width:650px){.grilla{grid-template-columns:1fr}video{height:auto;aspect-ratio:16/9}video.vertical{height:clamp(240px,94vw,460px);aspect-ratio:auto}}
+</style>
+</head>
+<body>
+<header>
+  <p class="pregunta">¿Qué estilo te gustaría usar para explicar un proceso?</p>
+  <h1>Galería de animaciones</h1>
+  <p class="resumen">16 clips en cuatro estilos, de hasta un minuto. La versión local tiene una breve narración en español. Puedes escuchar la pista original desde el enlace de cada video.</p>
+  <nav aria-label="Estilos de animación"><a href="#3d">3D realista</a><a href="#2d">Motion graphics 2D</a><a href="#ia">Video con IA</a><a href="#codigo">Animación por código</a><a href="investigacion.html">📄 Investigación completa</a></nav>
+</header>
+<main>
+<section id="3d" aria-labelledby="estilo-3d"><h2 id="estilo-3d">3D realista</h2><div class="grilla"><article id="video-1" aria-labelledby="titulo-1">
+      <h3 id="titulo-1"><a class="numero" href="#video-1" aria-label="Video 1">1</a><span dir="auto">How Desert Beetles Drink Fog 🤔</span></h3>
+      <p class="canal">Zack D. Films · 0:21</p>
+      <iframe class="vertical" src="https://www.youtube-nocookie.com/embed/RijN_j7lrVY" title="Video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;aspect-ratio:9/16;border:0;border-radius:10px;max-height:80vh"></iframe>
+      <p class="herramienta"><b>Herramienta</b> Blender (probable)</p>
+      <a class="original" href="https://www.youtube.com/shorts/RijN_j7lrVY" target="_blank" rel="noopener noreferrer">Ver original en YouTube <span aria-hidden="true">↗</span></a>
+    </article>
+<article id="video-2" aria-labelledby="titulo-2">
+      <h3 id="titulo-2"><a class="numero" href="#video-2" aria-label="Video 2">2</a><span dir="auto">Electric Motors and Electricity</span></h3>
+      <p class="canal">Jared Owen · 0:57</p>
+      <iframe class="vertical" src="https://www.youtube-nocookie.com/embed/SMOSFd-Y-x4" title="Video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;aspect-ratio:9/16;border:0;border-radius:10px;max-height:80vh"></iframe>
+      <p class="herramienta"><b>Herramienta</b> Blender</p>
+      <a class="original" href="https://www.youtube.com/shorts/SMOSFd-Y-x4" target="_blank" rel="noopener noreferrer">Ver original en YouTube <span aria-hidden="true">↗</span></a>
+    </article>
+<article id="video-3" aria-labelledby="titulo-3">
+      <h3 id="titulo-3"><a class="numero" href="#video-3" aria-label="Video 3">3</a><span dir="auto">How a Car Engine Works</span></h3>
+      <p class="canal">Animagraffs · 1:00</p>
+      <iframe class="" src="https://www.youtube-nocookie.com/embed/ZQvfHyfgBtA" title="Video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0;border-radius:10px;max-height:80vh"></iframe>
+      <p class="herramienta"><b>Herramienta</b> Blender (confirmado por Animagraffs)</p>
+      <a class="original" href="https://www.youtube.com/watch?v=ZQvfHyfgBtA" target="_blank" rel="noopener noreferrer">Ver original en YouTube <span aria-hidden="true">↗</span></a>
+    </article>
+<article id="video-4" aria-labelledby="titulo-4">
+      <h3 id="titulo-4"><a class="numero" href="#video-4" aria-label="Video 4">4</a><span dir="auto">How GPUs Are Printed With Light</span></h3>
+      <p class="canal">Branch Education · 0:59</p>
+      <iframe class="vertical" src="https://www.youtube-nocookie.com/embed/_gbDFq5h9KI" title="Video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;aspect-ratio:9/16;border:0;border-radius:10px;max-height:80vh"></iframe>
+      <p class="herramienta"><b>Herramienta</b> Blender (probable)</p>
+      <a class="original" href="https://www.youtube.com/shorts/_gbDFq5h9KI" target="_blank" rel="noopener noreferrer">Ver original en YouTube <span aria-hidden="true">↗</span></a>
+    </article></div></section>
+<section id="2d" aria-labelledby="estilo-2d"><h2 id="estilo-2d">Motion graphics 2D</h2><div class="grilla"><article id="video-5" aria-labelledby="titulo-5">
+      <h3 id="titulo-5"><a class="numero" href="#video-5" aria-label="Video 5">5</a><span dir="auto">Can Earth Run Out of Water?</span></h3>
+      <p class="canal">Kurzgesagt – In a Nutshell · 1:00</p>
+      <iframe class="vertical" src="https://www.youtube-nocookie.com/embed/tZ8i1RxGSYM" title="Video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;aspect-ratio:9/16;border:0;border-radius:10px;max-height:80vh"></iframe>
+      <p class="herramienta"><b>Herramienta</b> Adobe Illustrator y After Effects (probables)</p>
+      <a class="original" href="https://www.youtube.com/shorts/tZ8i1RxGSYM" target="_blank" rel="noopener noreferrer">Ver original en YouTube <span aria-hidden="true">↗</span></a>
+    </article>
+<article id="video-6" aria-labelledby="titulo-6">
+      <h3 id="titulo-6"><a class="numero" href="#video-6" aria-label="Video 6">6</a><span dir="auto">How does rain form and what is the water cycle?</span></h3>
+      <p class="canal">Met Office - UK Weather · 1:00</p>
+      <iframe class="" src="https://www.youtube-nocookie.com/embed/zBnKgwnn7i4" title="Video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0;border-radius:10px;max-height:80vh"></iframe>
+      <p class="herramienta"><b>Herramienta</b> Motion graphics 2D (software sin verificar)</p>
+      <a class="original" href="https://www.youtube.com/watch?v=zBnKgwnn7i4" target="_blank" rel="noopener noreferrer">Ver original en YouTube <span aria-hidden="true">↗</span></a>
+    </article>
+<article id="video-7" aria-labelledby="titulo-7">
+      <h3 id="titulo-7"><a class="numero" href="#video-7" aria-label="Video 7">7</a><span dir="auto">How the Internet Works in 9 Minutes</span></h3>
+      <p class="canal">ByteByteGo · 1:00</p>
+      <iframe class="" src="https://www.youtube-nocookie.com/embed/sMHzfigUxz4" title="Video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0;border-radius:10px;max-height:80vh"></iframe>
+      <p class="herramienta"><b>Herramienta</b> Adobe Illustrator y After Effects (confirmados por ByteByteGo)</p>
+      <a class="original" href="https://www.youtube.com/watch?v=sMHzfigUxz4" target="_blank" rel="noopener noreferrer">Ver original en YouTube <span aria-hidden="true">↗</span></a>
+    </article>
+<article id="video-8" aria-labelledby="titulo-8">
+      <h3 id="titulo-8"><a class="numero" href="#video-8" aria-label="Video 8">8</a><span dir="auto">How to Import Figma Designs into Jitter</span></h3>
+      <p class="canal">Jitter · 0:30</p>
+      <iframe class="" src="https://www.youtube-nocookie.com/embed/0GZ-U6-hIRs" title="Video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0;border-radius:10px;max-height:80vh"></iframe>
+      <p class="herramienta"><b>Herramienta</b> Figma y Jitter (confirmados por Jitter)</p>
+      <a class="original" href="https://www.youtube.com/watch?v=0GZ-U6-hIRs" target="_blank" rel="noopener noreferrer">Ver original en YouTube <span aria-hidden="true">↗</span></a>
+    </article></div></section>
+<section id="ia" aria-labelledby="estilo-ia"><h2 id="estilo-ia">Video con IA</h2><div class="grilla"><article id="video-9" aria-labelledby="titulo-9">
+      <h3 id="titulo-9"><a class="numero" href="#video-9" aria-label="Video 9">9</a><span dir="auto">The Goldfish | An AI Short Film</span></h3>
+      <p class="canal">Curious Refuge · 1:00</p>
+      <iframe class="vertical" src="https://www.youtube-nocookie.com/embed/62qm1zP-Q0I" title="Video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;aspect-ratio:9/16;border:0;border-radius:10px;max-height:80vh"></iframe>
+      <p class="herramienta"><b>Herramienta</b> Generador de video con IA sin modelo verificado</p>
+      <a class="original" href="https://www.youtube.com/shorts/62qm1zP-Q0I" target="_blank" rel="noopener noreferrer">Ver original en YouTube <span aria-hidden="true">↗</span></a>
+    </article>
+<article id="video-10" aria-labelledby="titulo-10">
+      <h3 id="titulo-10"><a class="numero" href="#video-10" aria-label="Video 10">10</a><span dir="auto">How to use a Depth Map for AI Motion Control</span></h3>
+      <p class="canal">Curious Refuge · 0:35</p>
+      <iframe class="vertical" src="https://www.youtube-nocookie.com/embed/tAfSOY9V0A0" title="Video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;aspect-ratio:9/16;border:0;border-radius:10px;max-height:80vh"></iframe>
+      <p class="herramienta"><b>Herramienta</b> Mapa de profundidad y generador de video con IA (modelo sin verificar)</p>
+      <a class="original" href="https://www.youtube.com/shorts/tAfSOY9V0A0" target="_blank" rel="noopener noreferrer">Ver original en YouTube <span aria-hidden="true">↗</span></a>
+    </article>
+<article id="video-11" aria-labelledby="titulo-11">
+      <h3 id="titulo-11"><a class="numero" href="#video-11" aria-label="Video 11">11</a><span dir="auto">How to Use Motion Sketch | Runway</span></h3>
+      <p class="canal">Runway · 0:44</p>
+      <iframe class="vertical" src="https://www.youtube-nocookie.com/embed/s68PUcukjwM" title="Video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;aspect-ratio:9/16;border:0;border-radius:10px;max-height:80vh"></iframe>
+      <p class="herramienta"><b>Herramienta</b> Runway Motion Sketch (confirmado por Runway)</p>
+      <a class="original" href="https://www.youtube.com/shorts/s68PUcukjwM" target="_blank" rel="noopener noreferrer">Ver original en YouTube <span aria-hidden="true">↗</span></a>
+    </article>
+<article id="video-12" aria-labelledby="titulo-12">
+      <h3 id="titulo-12"><a class="numero" href="#video-12" aria-label="Video 12">12</a><span dir="auto">Capture a scene from any angle.</span></h3>
+      <p class="canal">Runway · 0:53</p>
+      <iframe class="vertical" src="https://www.youtube-nocookie.com/embed/ojEdZQLk61w" title="Video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;aspect-ratio:9/16;border:0;border-radius:10px;max-height:80vh"></iframe>
+      <p class="herramienta"><b>Herramienta</b> Runway (confirmado por Runway)</p>
+      <a class="original" href="https://www.youtube.com/shorts/ojEdZQLk61w" target="_blank" rel="noopener noreferrer">Ver original en YouTube <span aria-hidden="true">↗</span></a>
+    </article></div></section>
+<section id="codigo" aria-labelledby="estilo-codigo"><h2 id="estilo-codigo">Animación por código</h2><div class="grilla"><article id="video-13" aria-labelledby="titulo-13">
+      <h3 id="titulo-13"><a class="numero" href="#video-13" aria-label="Video 13">13</a><span dir="auto">16 ants on a circle</span></h3>
+      <p class="canal">3Blue1Brown · 0:46</p>
+      <iframe class="vertical" src="https://www.youtube-nocookie.com/embed/FRxrnyYaNuc" title="Video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;aspect-ratio:9/16;border:0;border-radius:10px;max-height:80vh"></iframe>
+      <p class="herramienta"><b>Herramienta</b> Manim y Python (probables)</p>
+      <a class="original" href="https://www.youtube.com/shorts/FRxrnyYaNuc" target="_blank" rel="noopener noreferrer">Ver original en YouTube <span aria-hidden="true">↗</span></a>
+    </article>
+<article id="video-14" aria-labelledby="titulo-14">
+      <h3 id="titulo-14"><a class="numero" href="#video-14" aria-label="Video 14">14</a><span dir="auto">A* Search: How Your Map Applications Find Shortest Routes</span></h3>
+      <p class="canal">Reducible · 1:00</p>
+      <iframe class="" src="https://www.youtube-nocookie.com/embed/88I6IidylGc" title="Video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0;border-radius:10px;max-height:80vh"></iframe>
+      <p class="herramienta"><b>Herramienta</b> Manim y Python (probables)</p>
+      <a class="original" href="https://www.youtube.com/watch?v=88I6IidylGc" target="_blank" rel="noopener noreferrer">Ver original en YouTube <span aria-hidden="true">↗</span></a>
+    </article>
+<article id="video-15" aria-labelledby="titulo-15">
+      <h3 id="titulo-15"><a class="numero" href="#video-15" aria-label="Video 15">15</a><span dir="auto">Animating with Code - Motion Canvas</span></h3>
+      <p class="canal">aarthificial · 1:00</p>
+      <iframe class="" src="https://www.youtube-nocookie.com/embed/WTUafAwrunE" title="Video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0;border-radius:10px;max-height:80vh"></iframe>
+      <p class="herramienta"><b>Herramienta</b> Motion Canvas y TypeScript (confirmados por el autor)</p>
+      <a class="original" href="https://www.youtube.com/watch?v=WTUafAwrunE" target="_blank" rel="noopener noreferrer">Ver original en YouTube <span aria-hidden="true">↗</span></a>
+    </article>
+<article id="video-16" aria-labelledby="titulo-16">
+      <h3 id="titulo-16"><a class="numero" href="#video-16" aria-label="Video 16">16</a><span dir="auto">Map Animation with Remotion</span></h3>
+      <p class="canal">Tom Vaillant · 1:00</p>
+      <iframe class="" src="https://www.youtube-nocookie.com/embed/IRuJp3-omnM" title="Video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0;border-radius:10px;max-height:80vh"></iframe>
+      <p class="herramienta"><b>Herramienta</b> Remotion y React (confirmado por el autor)</p>
+      <a class="original" href="https://www.youtube.com/watch?v=IRuJp3-omnM" target="_blank" rel="noopener noreferrer">Ver original en YouTube <span aria-hidden="true">↗</span></a>
+    </article></div></section>
+</main>
+<footer>¿Qué número elegirías y qué parte de la animación te ayudó a entender el proceso?</footer>
+<script>
+document.addEventListener('play', ({target}) => {
+  if (target instanceof HTMLVideoElement) {
+    for (const player of document.querySelectorAll('video')) {
+      if (player !== target) player.pause()
+    }
+  }
+}, true)
+</script>
+</body>
+</html>
+
